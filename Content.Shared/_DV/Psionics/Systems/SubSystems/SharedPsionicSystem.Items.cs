@@ -18,7 +18,7 @@ public abstract partial class SharedPsionicSystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] protected readonly SharedAudioSystem Audio = default!;
     [Dependency] private readonly SharedMindSwapPowerSystem _mindSwapPowerSystem = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private readonly SharedStatusEffectsSystem _statusEffects = default!;
 
     private void InitializeItems()
     {
@@ -108,7 +108,7 @@ public abstract partial class SharedPsionicSystem
                 continue;
 
             _stuttering.DoStutter(args.User, TimeSpan.FromMinutes(5), false);
-            _stun.TryKnockdown(args.User, TimeSpan.FromSeconds(5), false, drop: false);
+            _stun.TryKnockdown(args.User, TimeSpan.FromSeconds(5), false);
             _jittering.DoJitter(args.User, TimeSpan.FromSeconds(5), false);
         }
     }

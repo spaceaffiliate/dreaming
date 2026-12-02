@@ -19,18 +19,14 @@ public abstract partial class SharedPsionicSystem
         SubscribeLocalEvent<ShieldedFromPsionicsComponent, StatusEffectRemovedEvent>(OnStatusEffectRemoved);
     }
 
-    private void OnPowerUseAttempt(Entity<PsionicsDisabledComponent> psionic, ref StatusEffectRelayedEvent<PsionicPowerUseAttemptEvent> args)
+    private void OnPowerUseAttempt(Entity<PsionicsDisabledComponent> psionic, ref PsionicPowerUseAttemptEvent args)
     {
-        var ev = args.Args;
-        ev.CanUsePower = false;
-        args.Args = ev;
+        args.CanUsePower = false;
     }
 
-    private void OnTargetedByPsionicPower(Entity<ShieldedFromPsionicsComponent> psionic, ref StatusEffectRelayedEvent<TargetedByPsionicPowerEvent> args)
+    private void OnTargetedByPsionicPower(Entity<ShieldedFromPsionicsComponent> psionic, ref TargetedByPsionicPowerEvent args)
     {
-        var ev = args.Args;
-        ev.IsShielded = true;
-        args.Args = ev;
+        args.IsShielded = true;
     }
 
     private void OnStatusEffectApplied(Entity<PsionicsDisabledComponent> statusEffect, ref StatusEffectAppliedEvent args)
